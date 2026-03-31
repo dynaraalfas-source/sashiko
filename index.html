@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulam Sashiko</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #fff0f5;
+      background-image: radial-gradient(#ffd6e7 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+  background: linear-gradient(135deg, #ffc1da, #ff8fb8);
+  color: white;
+  text-align: center;
+  padding: 30px;
+  border-radius: 0 0 25px 25px;
+}
+    }
+
+    nav {
+      text-align: center;
+      padding: 10px;
+    }
+
+    nav a {
+      margin: 10px;
+      text-decoration: none;
+      color: #ff6fa5;
+      font-weight: bold;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 25px;
+      width: 80%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    iframe {
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 20px;
+      background: #ff8fb8;
+      color: white;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #ffc1da;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+      border-radius: 25px 25px 0 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌸 Sulam Sashiko 🌸</h1>
+</header>
+
+<section>
+  <div class="card">
+    <h2>Apa itu Sashiko?</h2>
+    <p>Sulam sashiko adalah teknik menyulam tradisional dari Jepang yang menggunakan jahitan sederhana berupa tusuk jelujur (running stitch) yang berulang untuk membentuk pola-pola geometris yang rapi dan estetis.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Video Pembelajaran</h2>
+    <p>Berikut adalah materi tentang Sashiko.</p>
+   <iframe 
+  src="https://drive.google.com/file/d/1pZpY5g4GCSTSc_reViqdWXaL4XeoQAZW/preview" 
+  width="320" 
+  height="180" 
+  allow="autoplay"
+  style="border-radius:15px;">
+</iframe>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Quiz</h2>
+    <p id="soal"></p>
+    <div id="jawaban"></div>
+    <p id="skor"></p>
+  </div>
+</section>
+
+<footer>
+  <p>Dynara Alfa | Media Aplikatif Pembelajaran</p>
+</footer>
+
+<script>
+// ANIMASI SCROLL
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50){
+      sec.classList.add("show");
+    }
+  });
+});
+
+// QUIZ
+const quiz = [
+  { soal: "Sashiko berasal dari negara?", pilihan: ["Jepang","Korea","China"], benar: 0 },
+  { soal: "Fungsi awal sashiko?", pilihan: ["Hiasan","Memperkuat kain","Mode"], benar: 1 },
+  { soal: "Benang yang digunakan?", pilihan: ["Wol","Sashiko","Sutra"], benar: 1 },
+  { soal: "Pola sashiko biasanya?", pilihan: ["Acak","Berulang","Kosong"], benar: 1 },
+  { soal: "Alat utama sashiko?", pilihan: ["Jarum sashiko","Mesin","Lem"], benar: 0 }
+];
+
+let index = 0;
+let score = 0;
+
+function tampilSoal(){
+  if(index < quiz.length){
+    document.getElementById("soal").innerText = quiz[index].soal;
+    let tombol = "";
+    quiz[index].pilihan.forEach((p,i)=>{
+      tombol += `<button onclick="jawab(${i})">${p}</button>`;
+    });
+    document.getElementById("jawaban").innerHTML = tombol;
+  } else {
+    document.getElementById("soal").innerText = "Quiz selesai!";
+    document.getElementById("jawaban").innerHTML = "";
+    document.getElementById("skor").innerText = "Skor kamu: " + score + "/5";
+    confetti();
+  }
+}
+
+function jawab(pilihan){
+  if(pilihan === quiz[index].benar){ score++; }
+  index++;
+  tampilSoal();
+}
+
+// CONFETTI EFFECT
+function confetti(){
+  for(let i=0;i<100;i++){
+    let div = document.createElement("div");
+    div.style.position = "fixed";
+    div.style.width = "8px";
+    div.style.height = "8px";
+    div.style.background = "pink";
+    div.style.top = "0";
+    div.style.left = Math.random()*window.innerWidth + "px";
+    div.style.opacity = Math.random();
+    div.style.transition = "top 2s linear";
+    document.body.appendChild(div);
+
+    setTimeout(()=>{
+      div.style.top = window.innerHeight + "px";
+    },10);
+
+    setTimeout(()=>{
+      div.remove();
+    },2000);
+  }
+}
+
+tampilSoal();
+</script>
+
+</body>
+</html>
